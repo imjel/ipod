@@ -52,8 +52,11 @@ export default function Screen({
     }, 200);
 
     const rect = screenRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    const w = screenRef.current.offsetWidth;
+    const h = screenRef.current.offsetHeight;
+
+    const x = ((e.clientX - rect.left) / rect.width) * w;
+    const y = ((e.clientY - rect.top) / rect.height) * h;
     setMousePosition({ x, y });
   };
 
