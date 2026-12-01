@@ -269,6 +269,13 @@ body {
 .screen-class {
   position: relative;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-screen);
+  border-width: 2px;
+  border-color: var(--color-screen-border);
+  width: 256px;
+  height: 192px;
   background:
     linear-gradient(
       90deg,
@@ -289,10 +296,6 @@ body {
 
 .screen-overlay {
   position: absolute;
-  /* top: -100%;
-  left: -100%; */
-  /* width: 200%;
-  height: 200%; */
   inset: -300px;
   background: repeating-linear-gradient(
     to right,

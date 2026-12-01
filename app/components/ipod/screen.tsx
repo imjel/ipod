@@ -93,7 +93,7 @@ export default function Screen({
     <div
       ref={screenRef}
       onMouseMove={handleMouseMove}
-      className="screen-class flex flex-col bg-screen border-2 border-screen-border w-64 h-48 shadow-[inset_0_-1px_2px_rgba(0,0,0,0.4)]"
+      className="screen-class shadow-[inset_0_-1px_2px_rgba(0,0,0,0.4)]"
     >
       {!user ? (
         <LoginView onSignIn={signInWithSpotify} isLoading={isLoading} />
@@ -110,7 +110,7 @@ export default function Screen({
             transform: `translate3d(${mousePosition.x * 0.8}px, ${mousePosition.y * 0.8}px, 0px)`,
           } as React.CSSProperties
         }
-      ></div>
+      />
     </div>
   );
 }
