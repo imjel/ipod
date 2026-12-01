@@ -2,7 +2,10 @@ import { compareCards } from "./deck";
 import type { Card, GameState } from "./solitaire.types";
 
 export function canPlay(card: Card, topOfWaste: Card): boolean {
-  return compareCards(card, topOfWaste) === 1;
+  return (
+    compareCards(card, topOfWaste) === 1 ||
+    compareCards(card, topOfWaste) === -1
+  );
 }
 
 function isColumnPlayable(column: Card[], topCard: Card): boolean {

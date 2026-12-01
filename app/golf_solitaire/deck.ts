@@ -23,5 +23,11 @@ export function createNewDeck(): Card[] {
 
 // return absolute value of difference between cards
 export function compareCards(card1: Card, card2: Card) {
+  if (
+    (card1.value === 1 && card2.value === 13) ||
+    (card2.value === 1 && card1.value === 13)
+  ) {
+    return -1;
+  }
   return Math.abs(card1.value - card2.value);
 }
