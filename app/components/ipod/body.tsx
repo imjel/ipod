@@ -91,7 +91,7 @@ export default function Body() {
       if (selectedIndex === -1) {
         //first scroll, so select the first item
         setSelectedIndex(0);
-        playSound(SCROLL_SOUND_URL);
+        playSound(SCROLL_SOUND_URL, 2);
       } else {
         const newIndex = selectedIndex + delta;
         const clampedIndex = Math.max(
@@ -100,7 +100,7 @@ export default function Body() {
         );
         if (clampedIndex === selectedIndex) return;
         setSelectedIndex(clampedIndex);
-        playSound(SCROLL_SOUND_URL);
+        playSound(SCROLL_SOUND_URL, 2);
       }
     },
     [menuItems, currentScreen, selectedIndex],
