@@ -9,6 +9,7 @@ import { useSpotify } from "~/hooks/useSpotify";
 import { getStaticMenuItems } from "./routes/routes";
 import { useMenuItems } from "~/hooks/useMenuItems";
 import { useDragToRotate } from "~/hooks/useDragToRotate";
+import { loadSound, SCROLL_SOUND_URL, playSound } from "~/lib/playSound";
 
 export default function Body() {
   const [menuStack, setMenuStack] = useState<iPodRoute[]>([{ screen: "home" }]); // layers of routes
@@ -90,13 +91,16 @@ export default function Body() {
       if (selectedIndex === -1) {
         //first scroll, so select the first item
         setSelectedIndex(0);
+        playSound(SCROLL_SOUND_URL, 0.6);
       } else {
         const newIndex = selectedIndex + delta;
         const clampedIndex = Math.max(
           0,
           Math.min(newIndex, menuItems.length - 1),
         );
+        if (clampedIndex === selectedIndex) return;
         setSelectedIndex(clampedIndex);
+        playSound(SCROLL_SOUND_URL, 0.6);
       }
     },
     [menuItems, currentScreen, selectedIndex],
@@ -139,6 +143,10 @@ export default function Body() {
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [handleSelect, handleScroll]);
+
+  useEffect(() => {
+    loadSound(SCROLL_SOUND_URL);
+  }, []);
 
   return (
     <div

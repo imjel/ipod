@@ -66,8 +66,6 @@ export default function Screen({
   const renderScreen = () => {
     if (currentScreen === "NowPlaying") {
       return <NowPlayingView />;
-      // } else if (currentScreen === "Playlists") {
-      //   return <PlaylistView />;
     } else if (currentScreen === "About") {
       return <AboutView />;
     } else if (currentScreen === "Solitaire") {
