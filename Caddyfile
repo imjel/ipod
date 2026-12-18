@@ -1,0 +1,14 @@
+{
+    default_sni {$IPOD_IP}
+}
+
+https://{$IPOD_IP} {
+    tls {
+        issuer acme {
+            dir https://acme-v02.api.letsencrypt.org/directory
+            profile shortlived
+        }
+    }
+
+    reverse_proxy app:3000
+}

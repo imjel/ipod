@@ -16,13 +16,11 @@ export async function loader({ request }: Route.LoaderArgs) {
       token_hash: tokenHash,
     });
     if (!error) {
-      const redirectTo = requestUrl.searchParams.get("next") || "/";
-      return redirect(redirectTo, { headers });
+      return redirect("/", { headers });
     }
   }
 
   const code = requestUrl.searchParams.get("code");
-  const redirectTo = requestUrl.searchParams.get("redirectTo") || "/";
   if (code) {
     const { supabase, headers } = createSupabaseServerClient(request);
     const { data, error } = await supabase.auth.exchangeCodeForSession(code);
@@ -41,7 +39,7 @@ export async function loader({ request }: Route.LoaderArgs) {
           }),
         );
       }
-      return redirect(decodeURIComponent(redirectTo), { headers });
+      return redirect("/", { headers });
     }
   }
   // return the user to an error page with instructions
